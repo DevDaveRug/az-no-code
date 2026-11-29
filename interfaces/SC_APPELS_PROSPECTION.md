@@ -58,6 +58,7 @@ Colonnes du bilan portées par la fiche prospect : `organisme` vers `Entreprise`
 |---|---|---|---|
 | SC_Prospects | Lucilane | `vwnqqrx449qc1lj1` | Provenance = Lucilane |
 | SC_Prospects | Pas encore appeles | `vwz7dp3lgf0rgq47` | NbAppels = 0 (inclut les prospects hors prospection) |
+| SC_Prospects | OF hors Lucilane a appeler | `vw4zwikpd36mpiuf` | Cible = Organisme de formation, Provenance différente de Lucilane (ou vide), NbAppels = 0 |
 | SC_Appels | A traiter | `vwno3ekue9x7ea5d` | AFaire rempli, tri par date décroissante |
 
 ## Écrire par l'API
@@ -71,12 +72,14 @@ POST /api/v2/tables/mz07xyoq4m3wju0/links/cbqlp83bbj9n7za/records/<idAppel>   co
 
 ## Essai du 29/11
 
-Un prospect et un appel fictifs ont été créés, reliés, puis supprimés. Constaté : `NbAppels` passe à 1, le prospect sort de « Pas encore appeles », l'appel paraît dans « A traiter ». Comptes revenus à 8 prospects et 0 appel.
+Un prospect et un appel fictifs ont été créés, reliés, puis supprimés. Constaté : `NbAppels` passe à 1, le prospect sort de « Pas encore appeles », l'appel paraît dans « A traiter ». Comptes revenus à 8 prospects et 0 appel. Vue « OF hors Lucilane a appeler » essayée avec 4 fiches fictives, supprimées : seuls l'organisme sans provenance et celui venu d'un lead magnet y paraissent.
 
-## Accès du partenaire
+## Accès
 
-Aucun partage créé : la base n'a que son propriétaire et pas de lien public. David veut un accès filtré, avec la possibilité de montrer au besoin des contacts pas encore appelés pour les rattacher à Lucilane. La forme reste à décider avec lui. Un membre ajouté à la base verrait toutes les fiches.
+Trois accès seulement : David, LIA'M (qui passe les appels) et Claude. Aucun partage ni membre externe n'est prévu. « Lucilane » désigne l'origine d'une fiche (les listes Lucilane) et le service où les organismes de formation sont invités à s'inscrire.
+
+Pour trouver les organismes à appeler en dehors des listes Lucilane : vue « OF hors Lucilane a appeler ».
 
 ## Retour arrière
 
-Dans l'ordre : `DELETE /api/v2/meta/views/<id>` (3 vues), `DELETE /api/v2/meta/columns/<id>` pour `NbAppels`, `Appels`, `Provenance`, `Cible`, puis `DELETE /api/v2/meta/tables/mz07xyoq4m3wju0`. Les deux choix ajoutés à `Source` et les trois d'`Action` se retirent dans l'éditeur du champ.
+Dans l'ordre : `DELETE /api/v2/meta/views/<id>` (4 vues), `DELETE /api/v2/meta/columns/<id>` pour `NbAppels`, `Appels`, `Provenance`, `Cible`, puis `DELETE /api/v2/meta/tables/mz07xyoq4m3wju0`. Les deux choix ajoutés à `Source` et les trois d'`Action` se retirent dans l'éditeur du champ.
