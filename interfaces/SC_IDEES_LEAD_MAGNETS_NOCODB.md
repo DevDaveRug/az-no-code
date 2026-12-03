@@ -85,3 +85,13 @@ DELETE /api/v2/meta/tables/mzts0u83oq81ier
 -> La session d repointe ses skills (`idee-lead-magnet-post-maker`, `commente-pod-sam`, `rep-commentaires`), la tâche planifiée « lead-magnets-mensuels-theme-et-production » du 15 et les fiches de publication.
 
 -> Après la bascule, plus aucune écriture dans Notion.
+
+## Mise à jour du 2026-12-03 (S261117z-ccdd)
+
+-> Colonne `ImageNC` (URL) dans `SC_IdeesLeadMagnets` : lien qui ouvre l'image dans NextCloud Files, donné par `node scripts/nocodb-contenu.mjs lien-image <fichier.png>` (dépôt dr-context). La colonne `Visuel` existe encore mais reste vide : aucune pièce jointe (choix de David, 15 images détachées, dr-context#2000, ajouté par la session d).
+
+-> Colonne `ICP` (choix unique) : cible de l'idée. Valeur actuelle « Cabinets de conseil et organismes de formation », à remplir sur chaque nouvelle ligne ; une autre cible aura sa valeur et sa Fiche ICP dans dr-context (`PrFoIACsDjErMc_ICP-<Cible>/`).
+
+-> Colonne `IdGhostLemon` et vue « Programmés » : ajoutées le 02/12.
+
+-> Écriture : `scripts/nocodb-contenu.mjs` (dr-context). Les bases Notion d'origine sont à la corbeille Notion depuis le 03/12 ; les 3 images du pod n'ont pas été reprises (choix de David), les posts restent accessibles par `LienPost`.
