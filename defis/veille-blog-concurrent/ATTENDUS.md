@@ -39,3 +39,7 @@
 -> **Un lien dans le Message 1 ?** Non : l'énoncé dit « pas de lien », la seule URL citée est le nom du blog, pas un lien de partage.
 
 -> **Versions n8n + NocoDB et code** : construites après le rendu, pour la veille de David (session d), conformément à sa décision du 10/11. Elles ne changent pas la réponse notée.
+
+## Correction du défi
+
+-> Correction vidéo non récupérée. Point fermé sur décision de David (01/01/2027) : rien d'autre n'en dépend.
