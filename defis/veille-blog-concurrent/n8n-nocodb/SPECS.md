@@ -24,6 +24,12 @@ Construite le 13/11/2026, après le rendu du défi, pour la veille de David. Mê
 
 -> Export du workflow : `AZ_Veille_RSS-vers-NocoDB.workflow.json` (le jeton du webhook y est remplacé par `<JETON>`).
 
+## Doublons de décembre et alerte 24 h (01/01/2027)
+
+-> **Doublons** : le 01/01, la table comptait 249 855 lignes pour 4 530 liens distincts. Cause : la v1.2.1 ne relisait que les 1 000 premiers liens connus ; au-delà, chaque passage rajoutait les autres. La v1.3.0 les lit tous, par pages de 1 000. Passage de contrôle le 01/01 : 1 ligne ajoutée, un vrai nouvel article. Les exécutions réussies ne sont plus conservées dans n8n.
+
+-> **Alerte** : workflow `AZ_Veille alerte 24 h v1.0.0` (id `xjBBtSFCUeQ3aDmS`, actif), chaque heure à la 30 : message Telegram « LIAM alertes » si aucun article ajouté depuis 24 h, au plus une fois par jour. Elle ne détecte pas les doublons.
+
 ## Ajouter une source
 
 Ouvrir `AZ_VeilleSources`, ajouter une ligne : nom, adresse du flux RSS, Actif coché. Au passage suivant (moins d'une heure), ses articles arrivent dans `AZ_VeilleArticles`.
